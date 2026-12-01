@@ -1085,7 +1085,8 @@ form.cform{display:grid;gap:26px}
             <label for="fMsg"><span data-l="en">Your message</span><span data-l="fr">Votre message</span></label>
             <textarea id="fMsg" name="message" rows="5" data-ph-en="Hello Khalil, ..." data-ph-fr="Bonjour Khalil, ..." placeholder="Hello Khalil, ..."></textarea>
           </div>
-          <div><button class="btn primary" type="submit"><span data-l="en">Write the email</span><span data-l="fr">Rédiger l'e-mail</span> <span class="arr" aria-hidden="true">&rarr;</span></button></div>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <div><button class="btn primary" type="submit" id="fSend"><span data-l="en">Send message</span><span data-l="fr">Envoyer le message</span> <span class="arr" aria-hidden="true">&rarr;</span></button></div>
           <p class="form-note" id="formNote" aria-live="polite"></p>
         </form>
       </div>
@@ -1181,7 +1182,10 @@ form.cform{display:grid;gap:26px}
       copied: "Email address copied", copyFail: "Couldn't copy. The address is " + EMAIL,
       cvSaved: "CV saved", cvFail: "The download didn't start. Ask me for the CV at " + EMAIL,
       needMsg: "Write a message first.",
-      formNote: "Your email app should open with this message ready. If nothing opens, send it to " + EMAIL + ".",
+      needEmail: "Enter a valid email so I can reply.",
+      sending: "Sending...",
+      sent: "Message sent. Thanks, I'll get back to you soon.",
+      sendFail: "Couldn't send the message. Your email app will open instead; if it doesn't, write to " + EMAIL + ".",
       defSubject: "Contact from your portfolio", lightTheme: "Switch to light theme", darkTheme: "Switch to dark theme", langLabel: "Passer en français"
     },
     fr: {
@@ -1192,7 +1196,10 @@ form.cform{display:grid;gap:26px}
       copied: "Adresse e-mail copiée", copyFail: "Copie impossible. L'adresse est " + EMAIL,
       cvSaved: "CV enregistré", cvFail: "Le téléchargement n'a pas démarré. Demandez-moi le CV à " + EMAIL,
       needMsg: "Écrivez d'abord un message.",
-      formNote: "Votre messagerie devrait s'ouvrir avec ce message. Si rien ne s'ouvre, envoyez-le à " + EMAIL + ".",
+      needEmail: "Indiquez un e-mail valide pour que je puisse vous répondre.",
+      sending: "Envoi en cours...",
+      sent: "Message envoyé. Merci, je vous réponds rapidement.",
+      sendFail: "L'envoi a échoué. Votre messagerie va s'ouvrir ; sinon, écrivez à " + EMAIL + ".",
       defSubject: "Contact depuis votre portfolio", lightTheme: "Passer au thème clair", darkTheme: "Passer au thème sombre", langLabel: "Switch to English"
     }
   };
@@ -1451,19 +1458,35 @@ form.cform{display:grid;gap:26px}
     } catch(e) { toast(T[lang].copyFail); }
   });
 
-  /* ---------- contact form (opens the visitor's email app) ---------- */
+  /* ---------- contact form (sends via FormSubmit, falls back to mailto) ---------- */
+  var sending = false;
   $("#cform").addEventListener("submit", function(e){
     e.preventDefault();
+    if (sending) return;
+    var form = this;
     var name = $("#fName").value.trim(), from = $("#fEmail").value.trim(), subj = $("#fSubject").value.trim(), msg = $("#fMsg").value.trim();
-    var note = $("#formNote");
+    var note = $("#formNote"), btn = $("#fSend");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(from)) { note.textContent = T[lang].needEmail; $("#fEmail").focus(); return; }
     if (!msg) { note.textContent = T[lang].needMsg; $("#fMsg").focus(); return; }
-    var sig = name || from ? "\n\n" + name + (from ? " <" + from + ">" : "") : "";
-    var href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subj || T[lang].defSubject) + "&body=" + encodeURIComponent(msg + sig);
-    try {
-      var a = document.createElement("a"); a.href = href; a.style.display = "none";
-      document.body.appendChild(a); a.click(); a.remove();
-    } catch(err) {}
-    note.textContent = T[lang].formNote;
+    if (form.elements._honey.value) return;
+    var subject = subj || T[lang].defSubject;
+    function fallback(){
+      note.textContent = T[lang].sendFail;
+      var sig = "\n\n" + name + " <" + from + ">";
+      var href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg + sig);
+      try { var a = document.createElement("a"); a.href = href; a.style.display = "none"; document.body.appendChild(a); a.click(); a.remove(); } catch(err) {}
+    }
+    sending = true; btn.disabled = true; note.textContent = T[lang].sending;
+    fetch("https://formsubmit.co/ajax/" + EMAIL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ name: name || "(no name)", email: from, _subject: "[Portfolio] " + subject, message: msg, _template: "table" })
+    }).then(function(r){ return r.json().then(function(d){ return r.ok && String(d.success) === "true"; }); })
+      .then(function(ok){
+        if (ok) { note.textContent = T[lang].sent; form.reset(); }
+        else fallback();
+      }, fallback)
+      .then(function(){ sending = false; btn.disabled = false; });
   });
 
   /* ---------- CV picker ---------- */
