@@ -335,6 +335,28 @@ form.cform{display:grid;gap:26px}
 .shot:hover img{transform:scale(1.02)}
 .shots figcaption{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);line-height:1.5}
 @media (max-width:760px){.shots{grid-template-columns:1fr}}
+.badge-main{border:1px solid var(--accent);color:var(--accent)}
+.walk{display:grid;gap:48px;margin-top:4px}
+.walk p,.walk li{color:var(--muted)}
+.walk p{max-width:68ch}
+.walk code{font-family:var(--font-mono);font-size:.86em;color:var(--ink);overflow-wrap:anywhere}
+.walk figure{margin:0;display:grid;gap:8px;align-content:start}
+.walk figcaption{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);line-height:1.5}
+.walk-intro{display:grid;gap:14px}
+.walk-strip{margin-top:6px}
+.walk-step{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start;padding-top:32px;border-top:1px dashed var(--line)}
+.walk-step.walk-wide{grid-template-columns:1fr;gap:18px}
+.walk figure.cap{max-width:820px}
+.walk-text{display:grid;gap:12px}
+.walk-text .pts{margin:0}
+.walk-k{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)!important}
+.walk-k > span:first-child{color:var(--accent);margin-right:6px}
+.walk-verdict{padding-top:32px;border-top:1px dashed var(--line);display:grid;gap:14px}
+.walk-verdict ol.pts{counter-reset:v;margin:0}
+.walk-verdict ol.pts li{counter-increment:v}
+.walk-verdict ol.pts li::before{content:counter(v,decimal-leading-zero);left:0;font-size:12px;top:3px}
+.walk-verdict ol.pts li{padding-left:30px}
+@media (max-width:900px){.walk-step{grid-template-columns:1fr;gap:18px}}
 
 /* certificate cards + rows */
 .cert-thumb{display:block;width:100%;padding:0;border:1px solid var(--line);background:#fff;cursor:zoom-in;overflow:hidden;aspect-ratio:1210 / 935}
@@ -583,6 +605,7 @@ form.cform{display:grid;gap:26px}
                 <p class="note" style="margin-top:18px" data-l="fr">Le panneau hexadécimal en haut de cette page lui rend un petit hommage.</p>
               </div>
               <div class="side">
+                <div><span class="badge badge-main"><span data-l="en">Main project</span><span data-l="fr">Projet principal</span></span></div>
                 <div>
                   <h4><span data-l="en">Seven analysis panels</span><span data-l="fr">Sept panneaux d'analyse</span></h4>
                   <ol class="panels7">
@@ -591,14 +614,176 @@ form.cform{display:grid;gap:26px}
                     <li><span>3</span><b data-l="en" style="font-weight:400">References (URL, IP, registry)</b><b data-l="fr" style="font-weight:400">Références (URL, IP, registre)</b></li>
                     <li><span>4</span><b style="font-weight:400">Sections</b></li>
                     <li><span>5</span><b data-l="en" style="font-weight:400">Symbols</b><b data-l="fr" style="font-weight:400">Symboles</b></li>
-                    <li><span>6</span><b style="font-weight:400">Imports</b></li>
-                    <li><span>7</span><b data-l="en" style="font-weight:400">Interactive x86-64 disassembly</b><b data-l="fr" style="font-weight:400">Désassemblage x86-64 interactif</b></li>
+                    <li><span>6</span><b data-l="en" style="font-weight:400">Interactive x86-64 disassembly</b><b data-l="fr" style="font-weight:400">Désassemblage x86-64 interactif</b></li>
+                    <li><span>7</span><b data-l="en" style="font-weight:400">Imports &amp; exports</b><b data-l="fr" style="font-weight:400">Imports et exports</b></li>
                   </ol>
                 </div>
                 <div>
                   <h4>Stack</h4>
                   <ul class="chips"><li>Rust</li><li>ratatui</li><li>iced-x86</li><li>object</li><li>mmap</li></ul>
                 </div>
+              </div>
+            </div>
+            <div class="spacer"></div>
+            <div class="walk">
+              <div class="walk-intro">
+                <h4 class="sub" style="margin-top:0"><span data-l="en">Walkthrough: analyzing a dropper without running it</span><span data-l="fr">Démonstration : analyser un dropper sans l'exécuter</span></h4>
+                <p data-l="en">The screenshots below follow one real session. binspect is launched on the three test-bench binaries, and each panel answers a different question about the first one, <code>dropper</code>: a benign sample built to behave like a first-stage malware loader. Put together, the panels reconstruct what it does without executing a single instruction.</p>
+                <p data-l="fr">Les captures ci-dessous suivent une vraie session. binspect est lancé sur les trois binaires du banc de test, et chaque panneau répond à une question différente sur le premier, <code>dropper</code> : un échantillon inoffensif conçu pour se comporter comme le chargeur de premier niveau d'un malware. Mis bout à bout, les panneaux reconstituent son comportement sans exécuter une seule instruction.</p>
+                <figure class="walk-strip">
+                  <button class="shot" type="button" data-shot aria-label="Enlarge screenshot"><img src="assets/projects/binspect-tabs.png" alt="binspect tab bars: three open files, dropper, beacon and control, above the seven panel tabs Hex, Strings, Refs, Sections, Symbols, Disasm and Imports" loading="lazy" width="1216" height="61"></button>
+                  <figcaption><span data-l="en"><code>binspect dropper beacon control</code>: one tab per file (top row), seven panels switched with keys 1 to 7 (bottom row).</span><span data-l="fr"><code>binspect dropper beacon control</code> : un onglet par fichier (ligne du haut), sept panneaux accessibles avec les touches 1 à 7 (ligne du bas).</span></figcaption>
+                </figure>
+              </div>
+
+              <div class="walk-step">
+                <figure>
+                  <button class="shot" type="button" data-shot aria-label="Enlarge screenshot"><img src="assets/projects/binspect-hex.png" alt="binspect Hex panel showing the ELF header of the dropper, with offsets, hex bytes and an ASCII column, and a status bar reading dropper, 16.1 KB, ELF x86-64, entry 0x4010b0" loading="lazy" width="1072" height="931"></button>
+                  <figcaption><span data-l="en">Panel 1, Hex: the ELF header and program headers of dropper.</span><span data-l="fr">Panneau 1, Hex : l'en-tête ELF et les en-têtes de programme de dropper.</span></figcaption>
+                </figure>
+                <div class="walk-text">
+                  <p class="walk-k"><span>01</span> Hex · <span data-l="en">What is this file?</span><span data-l="fr">Quel est ce fichier ?</span></p>
+                  <p data-l="en">Raw bytes, 16 per row: offset on the left, hex in the middle, ASCII on the right with printable bytes in green. The first row is the ELF header. <code>7f 45 4c 46</code> is the magic number (<code>\x7fELF</code>), <code>02</code> means 64-bit and <code>01</code> little-endian.</p>
+                  <p data-l="fr">Les octets bruts, 16 par ligne : l'offset à gauche, l'hexadécimal au centre, l'ASCII à droite avec les octets imprimables en vert. La première ligne est l'en-tête ELF. <code>7f 45 4c 46</code> est le nombre magique (<code>\x7fELF</code>), <code>02</code> signifie 64 bits et <code>01</code> little-endian.</p>
+                  <ul class="pts" data-l="en">
+                    <li>At 0x10, <code>02 00</code> is the file type, EXEC: a fixed-address executable rather than position-independent. <code>3e 00</code> is the machine, x86-64.</li>
+                    <li>At 0x18, <code>b0 10 40 00</code> is the entry point, 0x4010b0, read in little-endian.</li>
+                    <li>Row 0x30 gives 13 program headers and 31 section headers: the empty one plus the 30 in the Sections panel. From 0x40 on, the program headers describe how the file is mapped into memory.</li>
+                    <li>The status bar sums it up: name, size (16.1 KB), format and entry point.</li>
+                  </ul>
+                  <ul class="pts" data-l="fr">
+                    <li>En 0x10, <code>02 00</code> est le type de fichier, EXEC : un exécutable à adresse fixe et non indépendant de la position. <code>3e 00</code> est l'architecture, x86-64.</li>
+                    <li>En 0x18, <code>b0 10 40 00</code> est le point d'entrée, 0x4010b0, lu en little-endian.</li>
+                    <li>La ligne 0x30 indique 13 en-têtes de programme et 31 en-têtes de section : celui qui est vide plus les 30 du panneau Sections. À partir de 0x40, les en-têtes de programme décrivent comment le fichier est chargé en mémoire.</li>
+                    <li>La barre d'état résume l'ensemble : nom, taille (16,1 Ko), format et point d'entrée.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="walk-step">
+                <figure>
+                  <button class="shot" type="button" data-shot aria-label="Enlarge screenshot"><img src="assets/projects/binspect-strings.png" alt="binspect Strings panel listing 106 strings with offsets, including Windows Temp and Startup paths, the Run registry key, WindowsUpdateHelper, Global\svc_update_2f8a, /var/tmp/.cache-update and stage1 and stage2 log messages" loading="lazy" width="1142" height="882"></button>
+                  <figcaption><span data-l="en">Panel 2, Strings: 106 printable strings, with their file offsets.</span><span data-l="fr">Panneau 2, Chaînes : 106 chaînes imprimables, avec leur offset dans le fichier.</span></figcaption>
+                </figure>
+                <div class="walk-text">
+                  <p class="walk-k"><span>02</span> <span data-l="en">Strings · What text does it carry?</span><span data-l="fr">Chaînes · Quel texte contient-il ?</span></p>
+                  <p data-l="en">Every run of 4 or more printable characters, in ASCII or UTF-16, with its offset. The top of the list is ordinary: the dynamic loader path, libc function names, GLIBC versions. From 0x2020 on, the content changes.</p>
+                  <p data-l="fr">Toutes les suites d'au moins 4 caractères imprimables, en ASCII ou UTF-16, avec leur offset. Le haut de la liste est banal : le chemin du chargeur dynamique, les fonctions de la libc, les versions de GLIBC. À partir de 0x2020, le contenu change.</p>
+                  <ul class="pts" data-l="en">
+                    <li>Windows paths to a Temp folder (<code>winsvc_update.exe</code>) and to the Startup folder, plus the <code>…\CurrentVersion\Run</code> registry key.</li>
+                    <li>A value name dressed up as <code>WindowsUpdateHelper</code>, a mutex <code>Global\svc_update_2f8a</code> and a hidden Unix staging file, <code>/var/tmp/.cache-update</code>.</li>
+                    <li>Log messages that describe two stages: check the mutex, copy itself, link into Startup, set the registry value, then decode an endpoint.</li>
+                    <li><code>B^^Z</code> and <code>Y^KMO</code> at 0x2120 are not text: they sit exactly where the <code>ENCODED_URL</code> symbol lives, so they are the encoded command-and-control address.</li>
+                    <li>The last lines say it plainly: a benign static-analysis sample, where nothing is written or executed. The GCC string shows it was built on Ubuntu 22.04.</li>
+                  </ul>
+                  <ul class="pts" data-l="fr">
+                    <li>Des chemins Windows vers un dossier Temp (<code>winsvc_update.exe</code>) et vers le dossier Démarrage, ainsi que la clé de registre <code>…\CurrentVersion\Run</code>.</li>
+                    <li>Un nom de valeur déguisé en <code>WindowsUpdateHelper</code>, un mutex <code>Global\svc_update_2f8a</code> et un fichier de préparation Unix caché, <code>/var/tmp/.cache-update</code>.</li>
+                    <li>Des messages de journal qui décrivent deux étapes : vérifier le mutex, se copier, se lier au dossier Démarrage, écrire la valeur de registre, puis décoder une adresse.</li>
+                    <li><code>B^^Z</code> et <code>Y^KMO</code> en 0x2120 ne sont pas du texte : ils se trouvent exactement à l'emplacement du symbole <code>ENCODED_URL</code>, ce sont donc l'adresse de commande et contrôle encodée.</li>
+                    <li>Les dernières lignes le disent clairement : un échantillon inoffensif pour l'analyse statique, qui n'écrit et n'exécute rien. La chaîne GCC montre qu'il a été compilé sous Ubuntu 22.04.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="walk-step walk-wide">
+                <figure>
+                  <button class="shot" type="button" data-shot aria-label="Enlarge screenshot"><img src="assets/projects/binspect-refs.png" alt="binspect References panel: 6 references, 3 notable. The Run registry key is flagged as an autorun key used for persistence, and the Temp and Startup paths as writable locations often used for dropped files" loading="lazy" width="1807" height="187"></button>
+                  <figcaption><span data-l="en">Panel 3, References: 6 found, 3 flagged as notable.</span><span data-l="fr">Panneau 3, Références : 6 trouvées, 3 signalées comme notables.</span></figcaption>
+                </figure>
+                <div class="walk-text">
+                  <p class="walk-k"><span>03</span> <span data-l="en">Refs · Which strings matter?</span><span data-l="fr">Références · Quelles chaînes comptent ?</span></p>
+                  <p data-l="en">The References panel sorts strings by type (registry key, Windows path, Unix path, library, URL, IP address) and explains the ones an analyst should look at. Here it flags 3 of 6. The Run key is a classic persistence mechanism: anything listed there starts at every logon. The Temp and Startup paths are user-writable locations where droppers commonly place their files. There is no URL in clear text, because it is encoded.</p>
+                  <p data-l="fr">Le panneau Références classe les chaînes par type (clé de registre, chemin Windows, chemin Unix, bibliothèque, URL, adresse IP) et explique celles qu'un analyste doit examiner. Ici, il en signale 3 sur 6. La clé Run est un mécanisme de persistance classique : tout ce qui y figure démarre à chaque ouverture de session. Les chemins Temp et Démarrage sont des emplacements accessibles en écriture où les droppers déposent souvent leurs fichiers. Aucune URL n'apparaît en clair, car elle est encodée.</p>
+                </div>
+              </div>
+
+              <div class="walk-step">
+                <figure>
+                  <button class="shot" type="button" data-shot aria-label="Enlarge screenshot"><img src="assets/projects/binspect-sections.png" alt="binspect Sections panel listing 30 ELF sections with virtual address, size, permissions and kind; .init, .plt, .plt.sec, .text and .fini are highlighted as executable code" loading="lazy" width="1096" height="772"></button>
+                  <figcaption><span data-l="en">Panel 4, Sections: 30 sections with address, size, permissions and kind.</span><span data-l="fr">Panneau 4, Sections : 30 sections avec adresse, taille, permissions et type.</span></figcaption>
+                </figure>
+                <div class="walk-text">
+                  <p class="walk-k"><span>04</span> Sections · <span data-l="en">How is it laid out?</span><span data-l="fr">Comment est-il organisé ?</span></p>
+                  <p data-l="en">Each section with its virtual address, size, read/write/execute permissions and kind. Executable sections are highlighted. What an analyst checks here:</p>
+                  <p data-l="fr">Chaque section avec son adresse virtuelle, sa taille, ses permissions lecture/écriture/exécution et son type. Les sections exécutables sont mises en évidence. Ce qu'un analyste vérifie ici :</p>
+                  <ul class="pts" data-l="en">
+                    <li>No section is both writable and executable, which packed or self-modifying code usually needs.</li>
+                    <li>The names are the standard GCC ones, with no packer names like <code>UPX0</code>.</li>
+                    <li><code>.text</code> is only 757 bytes, so the program itself is tiny.</li>
+                    <li><code>.symtab</code> and <code>.strtab</code> are present: the binary is not stripped and still carries its function names.</li>
+                  </ul>
+                  <ul class="pts" data-l="fr">
+                    <li>Aucune section n'est à la fois accessible en écriture et exécutable, ce dont un code compressé ou auto-modifiant a généralement besoin.</li>
+                    <li>Les noms sont ceux de GCC, sans nom de packer comme <code>UPX0</code>.</li>
+                    <li><code>.text</code> ne fait que 757 octets : le programme lui-même est minuscule.</li>
+                    <li><code>.symtab</code> et <code>.strtab</code> sont présentes : le binaire n'est pas strippé et conserve le nom de ses fonctions.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="walk-step">
+                <figure>
+                  <button class="shot" type="button" data-shot aria-label="Enlarge screenshot"><img src="assets/projects/binspect-symbols.png" alt="binspect Symbols panel listing 53 symbols with address, size, kind and table, including the functions decode_config, already_installed, stage_one, stage_two and main, and the objects ENCODED_URL (32 bytes) and XOR_KEY (1 byte)" loading="lazy" width="940" height="877"></button>
+                  <figcaption><span data-l="en">Panel 5, Symbols: 53 entries from the static and dynamic symbol tables.</span><span data-l="fr">Panneau 5, Symboles : 53 entrées issues des tables de symboles statique et dynamique.</span></figcaption>
+                </figure>
+                <div class="walk-text">
+                  <p class="walk-k"><span>05</span> <span data-l="en">Symbols · What did the author name things?</span><span data-l="fr">Symboles · Comment l'auteur a-t-il nommé les choses ?</span></p>
+                  <p data-l="en">Symbols from the full table (<code>sym</code>) and the dynamic one (<code>dyn</code>), with address, size and kind. Since the binary is not stripped, the author's own names are visible, and they read like a summary: <code>decode_config</code>, <code>already_installed</code>, <code>stage_one</code>, <code>stage_two</code>.</p>
+                  <p data-l="fr">Les symboles de la table complète (<code>sym</code>) et de la table dynamique (<code>dyn</code>), avec adresse, taille et type. Le binaire n'étant pas strippé, les noms choisis par l'auteur sont visibles, et ils se lisent comme un résumé : <code>decode_config</code>, <code>already_installed</code>, <code>stage_one</code>, <code>stage_two</code>.</p>
+                  <ul class="pts" data-l="en">
+                    <li><code>ENCODED_URL</code> is 32 bytes at 0x402120: the "noise" seen in the Strings panel.</li>
+                    <li><code>XOR_KEY</code> is a single byte, so the URL is hidden with a one-byte XOR. That is weak obfuscation, easy to reverse.</li>
+                    <li>The file symbol <code>dropper.c</code> gives the name of the original source file.</li>
+                  </ul>
+                  <ul class="pts" data-l="fr">
+                    <li><code>ENCODED_URL</code> fait 32 octets en 0x402120 : c'est le « bruit » vu dans le panneau Chaînes.</li>
+                    <li><code>XOR_KEY</code> fait un seul octet : l'URL est donc masquée par un XOR sur un octet. C'est un masquage faible, facile à inverser.</li>
+                    <li>Le symbole de fichier <code>dropper.c</code> donne le nom du fichier source d'origine.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="walk-step walk-wide">
+                <figure class="cap">
+                  <button class="shot" type="button" data-shot aria-label="Enlarge screenshot"><img src="assets/projects/binspect-disasm.png" alt="binspect Disassembly panel showing the 8 instructions of the .init section: endbr64, sub rsp 8, mov rax from 0x403FF8, test rax rax, je short 0x401016, call rax, add rsp 8, ret" loading="lazy" width="1082" height="251"></button>
+                  <figcaption><span data-l="en">Panel 6, Disasm: the .init section, 8 instructions. Enter follows a jump, Backspace goes back.</span><span data-l="fr">Panneau 6, Désassemblage : la section .init, 8 instructions. Entrée suit un saut, Retour arrière revient.</span></figcaption>
+                </figure>
+                <div class="walk-text">
+                  <p class="walk-k"><span>06</span> <span data-l="en">Disasm · What does the code do?</span><span data-l="fr">Désassemblage · Que fait le code ?</span></p>
+                  <p data-l="en">x86-64 disassembly with iced-x86, one function or section at a time, with each instruction's raw bytes next to it. This is <code>.init</code>: <code>endbr64</code> is a CET control-flow marker. The code then loads a pointer from the GOT at 0x403FF8 and calls it only if it is not null, which is the standard check for the optional <code>__gmon_start__</code> profiling hook. The panel is interactive: Enter follows a jump or call to its target, Backspace returns, and <code>»</code> marks where the selected jump lands.</p>
+                  <p data-l="fr">Le désassemblage x86-64 avec iced-x86, une fonction ou une section à la fois, avec les octets bruts de chaque instruction à côté. Voici <code>.init</code> : <code>endbr64</code> est un marqueur de contrôle de flux CET. Le code charge ensuite un pointeur depuis la GOT en 0x403FF8 et ne l'appelle que s'il n'est pas nul : c'est la vérification habituelle du point d'accroche de profilage optionnel <code>__gmon_start__</code>. Le panneau est interactif : Entrée suit un saut ou un appel jusqu'à sa cible, Retour arrière revient, et <code>»</code> indique où arrive le saut sélectionné.</p>
+                </div>
+              </div>
+
+              <div class="walk-step walk-wide">
+                <figure class="cap">
+                  <button class="shot" type="button" data-shot aria-label="Enlarge screenshot"><img src="assets/projects/binspect-imports.png" alt="binspect Imports panel: 6 imports from 2 groups and 0 exports. libc.so.6 provides __libc_start_main, puts, strlen, __stack_chk_fail and printf; __gmon_start__ is listed separately" loading="lazy" width="1127" height="287"></button>
+                  <figcaption><span data-l="en">Panel 7, Imports: 6 functions, no exports.</span><span data-l="fr">Panneau 7, Imports : 6 fonctions, aucun export.</span></figcaption>
+                </figure>
+                <div class="walk-text">
+                  <p class="walk-k"><span>07</span> Imports · <span data-l="en">What can it actually call?</span><span data-l="fr">Que peut-il réellement appeler ?</span></p>
+                  <p data-l="en">The imports are the decisive clue. dropper only links <code>puts</code>, <code>printf</code> and <code>strlen</code>, plus <code>__libc_start_main</code> (program startup), <code>__stack_chk_fail</code> (it was compiled with stack canaries) and the weak <code>__gmon_start__</code>, which is not tied to any library. There is nothing to open files, write to the registry, create a mutex or open a network connection. So the paths and registry key in the strings are there, but the program has no way to act on them: it only prints what it would do, which matches the <code>[stage1] would …</code> messages. On a PE file, this is the panel where binspect flags the Windows APIs that malware abuses.</p>
+                  <p data-l="fr">Les imports sont l'indice décisif. dropper ne fait appel qu'à <code>puts</code>, <code>printf</code> et <code>strlen</code>, plus <code>__libc_start_main</code> (démarrage du programme), <code>__stack_chk_fail</code> (il a été compilé avec des canaris de pile) et <code>__gmon_start__</code>, un symbole faible rattaché à aucune bibliothèque. Rien pour ouvrir un fichier, écrire dans le registre, créer un mutex ou ouvrir une connexion réseau. Les chemins et la clé de registre figurent donc dans les chaînes, mais le programme n'a aucun moyen de s'en servir : il affiche seulement ce qu'il ferait, ce que confirment les messages <code>[stage1] would …</code>. Sur un fichier PE, c'est dans ce panneau que binspect signale les API Windows détournées par les malwares.</p>
+                </div>
+              </div>
+
+              <div class="walk-verdict">
+                <h4 class="sub" style="margin-top:0"><span data-l="en">What the panels add up to</span><span data-l="fr">Ce que révèlent les panneaux</span></h4>
+                <ol class="pts" data-l="en">
+                  <li>Check the mutex <code>Global\svc_update_2f8a</code> and exit if a copy is already running (<code>already_installed</code>).</li>
+                  <li>Copy itself to a Temp folder as <code>winsvc_update.exe</code>, a name chosen to look like a Windows update.</li>
+                  <li>Persist through the Run key under the value <code>WindowsUpdateHelper</code> and through the Startup folder, or through a hidden file in <code>/var/tmp</code> on Unix.</li>
+                  <li>Decode a 32-byte command-and-control URL with a one-byte XOR key (<code>stage_two</code>).</li>
+                </ol>
+                <ol class="pts" data-l="fr">
+                  <li>Vérifier le mutex <code>Global\svc_update_2f8a</code> et quitter si une copie tourne déjà (<code>already_installed</code>).</li>
+                  <li>Se copier dans un dossier Temp sous le nom <code>winsvc_update.exe</code>, choisi pour ressembler à une mise à jour Windows.</li>
+                  <li>Persister via la clé Run sous la valeur <code>WindowsUpdateHelper</code> et via le dossier Démarrage, ou via un fichier caché dans <code>/var/tmp</code> sous Unix.</li>
+                  <li>Décoder une URL de commande et contrôle de 32 octets avec une clé XOR d'un octet (<code>stage_two</code>).</li>
+                </ol>
+                <p class="why" data-l="en">And the imports prove that none of it actually happens. That is the point of static analysis: understanding what a sample is built to do, and what it is able to do, before anyone runs it.</p>
+                <p class="why" data-l="fr">Et les imports prouvent que rien de tout cela ne se produit réellement. C'est tout l'intérêt de l'analyse statique : comprendre ce qu'un échantillon est conçu pour faire, et ce qu'il est capable de faire, avant que quiconque ne l'exécute.</p>
               </div>
             </div>
           </div>
